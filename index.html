@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<title>Passkey Unlock</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="src/main.js"></script>
+</head>
+<body>
+<main>
+  <header id="device" hidden>
+    <p id="device-project"></p>
+    <h1 id="device-name"></h1>
+    <p id="device-id"></p>
+  </header>
+
+  <section id="view-idle" hidden>
+    <h1>Passkey Unlock</h1>
+    <p>Scan the QR code shown on your device to continue.</p>
+  </section>
+
+  <section id="view-enroll" hidden>
+    <p>Set up this device. A new passkey is created and used to encrypt the device key.</p>
+    <button id="enroll-button" type="button">Create passkey</button>
+  </section>
+
+  <section id="view-enrolled" hidden>
+    <h2>One step left</h2>
+    <p>Save the encrypted key as <code id="record-path"></code> in the repository.</p>
+    <a id="record-link" class="button" target="_blank" rel="noopener">Save on GitHub</a>
+    <button id="record-copy" class="secondary" type="button">Copy file content</button>
+    <pre id="record-content"></pre>
+  </section>
+
+  <section id="view-unlock" hidden>
+    <p>Unlock this device?</p>
+    <button id="unlock-button" type="button">Unlock with passkey</button>
+  </section>
+
+  <section id="view-emoji-code" hidden>
+    <p>Select these symbols on the device, in this order.</p>
+    <ol id="emoji-code"></ol>
+  </section>
+
+  <section id="view-digit-code" hidden>
+    <p>Enter this code on the device.</p>
+    <p id="digit-code"></p>
+  </section>
+
+  <p id="error" role="alert" hidden></p>
+</main>
+</body>
+</html>
